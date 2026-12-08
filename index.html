@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LUMEN — Voice Home Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body data-theme="midnight">
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A1206" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.4c.6.5 1 1.3 1 2.1v.5h6v-.5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+      </div>
+      <div>
+        <h1>LUMEN</h1>
+        <div class="sub">VOICE HOME CONTROL — SIMULATED PANEL</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="theme-control">
+        <button class="icon-btn" id="theme-toggle" aria-label="Change theme" title="Change theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <div class="theme-menu" id="theme-menu">
+          <div class="menu-label">Interface theme</div>
+          <button data-theme-choice="midnight"><i></i> Midnight <span>Default</span></button>
+          <button data-theme-choice="daylight"><i></i> Daylight <span>Bright</span></button>
+          <button data-theme-choice="aurora"><i></i> Aurora <span>Violet</span></button>
+          <button data-theme-choice="ember"><i></i> Ember <span>Warm</span></button>
+        </div>
+      </div>
+      <div class="clock-chip" id="clock">--:--:--</div>
+      <div class="status-chip"><span class="dot"></span> <span id="online-count">— devices online</span></div>
+    </div>
+  </div>
+
+  <section class="command-deck">
+    <div class="deck-heading"><span class="eyebrow">Living intelligence</span><h2>Home is <em id="home-state">balanced</em>.</h2></div>
+    <div class="mode-strip" id="mode-strip">
+      <button class="mode-card active" data-mode="balanced"><span class="mode-icon">◈</span><span><b>Balance</b><small>Everyday comfort</small></span></button>
+      <button class="mode-card" data-mode="focus"><span class="mode-icon">◐</span><span><b>Focus</b><small>Quiet &amp; clear</small></span></button>
+      <button class="mode-card" data-mode="eco"><span class="mode-icon">⌁</span><span><b>Eco</b><small>Save energy</small></span></button>
+      <button class="mode-card" data-mode="secure"><span class="mode-icon">◇</span><span><b>Secure</b><small>Lock down</small></span></button>
+      <button class="mode-card" data-mode="entertain"><span class="mode-icon">✦</span><span><b>Studio</b><small>Set the mood</small></span></button>
+    </div>
+    <div class="telemetry">
+      <div class="telemetry-item"><span class="telemetry-glyph">☼</span><span><small>Outdoor</small><b id="outdoor-temp">28°</b></span></div>
+      <div class="telemetry-item"><span class="telemetry-glyph">◌</span><span><small>Air quality</small><b id="air-quality">Excellent</b></span></div>
+      <div class="telemetry-item"><span class="telemetry-glyph">⌁</span><span><small>Energy today</small><b id="energy-today">4.8 kWh</b></span></div>
+      <div class="automation-note"><span class="pulse-dot"></span><span id="automation-status">2 automations ready</span></div>
+    </div>
+  </section>
+
+  <div class="console">
+    <div class="orb-wrap">
+      <div class="orb" id="orb">
+        <div class="ring"></div>
+        <div class="waveform" id="waveform">
+          <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+        </div>
+        <svg id="orb-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 19v3"/></svg>
+      </div>
+      <div class="orb-label" id="orb-label">Tap to speak</div>
+    </div>
+    <div class="console-right">
+      <div class="transcript idle" id="transcript">Say something, or type a command below…</div>
+      <div class="cmd-row">
+        <input type="text" id="cmd-input" placeholder="e.g. set bedroom AC to 22 degrees" autocomplete="off">
+        <button id="cmd-submit">Run</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <div class="section-heading"><div><span class="eyebrow">Quick actions</span><h2>Scenes &amp; routines</h2></div><button class="quiet-toggle" id="quiet-toggle">◌ Ambient audio <span>OFF</span></button></div>
+  <div class="routines" id="routines"></div>
+
+  <div class="layout">
+    <div>
+      <div class="energy-bar" id="energy-bar">
+        <div class="energy-stat"><div class="label">Power Draw</div><div class="value accent" id="stat-watts">0 W</div></div>
+        <div class="energy-stat"><div class="label">Active Devices</div><div class="value" id="stat-active">0</div></div>
+        <div class="energy-stat"><div class="label">Avg. Climate</div><div class="value cyan" id="stat-temp">—</div></div>
+      </div>
+      <div class="rooms-nav" id="rooms-nav"></div>
+      <div class="device-grid" id="device-grid"></div>
+    </div>
+    <div class="log-panel">
+      <div class="log-title"><span>Activity Log</span><span class="dot"></span></div>
+      <div class="log-feed" id="log-feed">
+        <div class="log-empty">No activity yet</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
